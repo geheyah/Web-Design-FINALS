@@ -18,30 +18,33 @@ const customers = [
   { fullName: 'Carla Mendoza', username: 'carlam', city: 'Pasig' },
 ];
 
+// One or two listings per category and every category keeps one item for sale
 const listings = [
-  { seller: 'mariasells', title: 'Wireless Mouse', category: 'Electronics', price: 350 },
-  { seller: 'joseshop', title: 'Mechanical Keyboard', category: 'Electronics', price: 1500 },
+  { seller: 'mariasells', title: 'Cotton Shirt', category: 'Fashion', price: 200 },
+  { seller: 'joseshop', title: 'Denim Jacket', category: 'Fashion', price: 850, allowsPickup: false },
   { seller: 'mariasells', title: 'Bluetooth Speaker', category: 'Electronics', price: 900 },
-  { seller: 'joseshop', title: 'Phone Charger', category: 'Electronics', price: 250 },
-  { seller: 'mariasells', title: 'Cotton Shirt', category: 'Clothing', price: 200 },
-  { seller: 'joseshop', title: 'Denim Jacket', category: 'Clothing', price: 850, allowsPickup: false },
-  { seller: 'mariasells', title: 'Running Shorts', category: 'Clothing', price: 300 },
-  { seller: 'joseshop', title: 'Hoodie', category: 'Clothing', price: 650 },
-  { seller: 'mariasells', title: 'Desk Lamp', category: 'Home', price: 450 },
-  { seller: 'joseshop', title: 'Storage Box', category: 'Home', price: 180 },
-  { seller: 'mariasells', title: 'Electric Kettle', category: 'Home', price: 700 },
-  { seller: 'joseshop', title: 'Throw Pillow', category: 'Home', price: 220 },
+  { seller: 'joseshop', title: 'Mechanical Keyboard', category: 'Electronics', price: 1500 },
+  { seller: 'mariasells', title: 'Desk Lamp', category: 'Home & Living', price: 450 },
+  { seller: 'joseshop', title: 'Storage Box', category: 'Home & Living', price: 180 },
+  { seller: 'mariasells', title: 'Facial Cleanser', category: 'Beauty & Care', price: 280 },
+  { seller: 'joseshop', title: 'Scented Body Lotion', category: 'Beauty & Care', price: 320 },
+  { seller: 'joseshop', title: 'Ground Coffee Beans', category: 'Food & Drinks', price: 380 },
+  { seller: 'mariasells', title: 'Wooden Toy Blocks', category: 'Baby & Kids', price: 550 },
+  { seller: 'mariasells', title: 'Badminton Racket', category: 'Sports & Outdoors', price: 750 },
+  { seller: 'joseshop', title: 'Yoga Mat', category: 'Sports & Outdoors', price: 600 },
+  { seller: 'mariasells', title: 'Watercolor Paint Set', category: 'Books & Hobbies', price: 420 },
+  { seller: 'joseshop', title: 'Jigsaw Puzzle', category: 'Books & Hobbies', price: 350 },
 ];
 
 // Each order goes through these steps after being placed as Paid
 const orders = [
   { customer: 'juandc', listing: 'Mechanical Keyboard', method: 'Delivery', steps: [] },
   { customer: 'lizar', listing: 'Desk Lamp', method: 'Delivery', steps: ['Shipped Out'] },
-  { customer: 'carlam', listing: 'Hoodie', method: 'Delivery', steps: ['Shipped Out', 'Delivered'] },
-  { customer: 'carlam', listing: 'Phone Charger', method: 'Pick Up', pickupLocation: 'Mall main entrance', steps: ['Ready for Pick Up'] },
-  { customer: 'lizar', listing: 'Running Shorts', method: 'Pick Up', pickupLocation: 'Train station exit', steps: ['Ready for Pick Up', 'Delivered'] },
+  { customer: 'carlam', listing: 'Yoga Mat', method: 'Delivery', steps: ['Shipped Out', 'Delivered'] },
+  { customer: 'carlam', listing: 'Jigsaw Puzzle', method: 'Pick Up', pickupLocation: 'Mall main entrance', steps: ['Ready for Pick Up'] },
+  { customer: 'lizar', listing: 'Cotton Shirt', method: 'Pick Up', pickupLocation: 'Train station exit', steps: ['Ready for Pick Up', 'Delivered'] },
   { customer: 'juandc', listing: 'Bluetooth Speaker', method: 'Delivery', steps: ['Cancelled'] },
-  { customer: 'lizar', listing: 'Storage Box', method: 'Delivery', steps: ['Shipped Out', 'Delivered', 'Refunded'] },
+  { customer: 'lizar', listing: 'Scented Body Lotion', method: 'Delivery', steps: ['Shipped Out', 'Delivered', 'Refunded'] },
 ];
 
 // Rows are the seller city and columns are the customer city

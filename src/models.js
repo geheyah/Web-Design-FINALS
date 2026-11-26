@@ -4,7 +4,17 @@ const { Schema, model } = mongoose;
 // Updates are checked by the same rules as new records
 mongoose.set('runValidators', true);
 
-const CATEGORIES = ['Electronics', 'Clothing', 'Home'];
+// These names must match the category cards on the browse page exactly
+const CATEGORIES = [
+  'Fashion',
+  'Electronics',
+  'Home & Living',
+  'Beauty & Care',
+  'Food & Drinks',
+  'Baby & Kids',
+  'Sports & Outdoors',
+  'Books & Hobbies',
+];
 const LISTING_STATUSES = ['Available', 'Sold', 'Hidden'];
 const DELIVERY_METHODS = ['Delivery', 'Pick Up'];
 const ORDER_STATUSES = ['Paid', 'Shipped Out', 'Ready for Pick Up', 'Delivered', 'Cancelled', 'Refunded'];
