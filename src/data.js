@@ -6,10 +6,11 @@ const cities = [
   { name: 'Pasig', province: 'Metro Manila' },
 ];
 
-// Five sample users in total with two sellers and three customers
+// Six sample users in total with three sellers and three customers
 const sellers = [
   { fullName: 'Maria Santos', username: 'mariasells', city: 'Manila' },
   { fullName: 'Jose Reyes', username: 'joseshop', city: 'Quezon City' },
+  { fullName: 'Ana Cruz', username: 'anacruz', city: 'Makati' },
 ];
 
 const customers = [
@@ -25,12 +26,12 @@ const listings = [
   { seller: 'mariasells', title: 'Bluetooth Speaker', category: 'Electronics', price: 900 },
   { seller: 'joseshop', title: 'Mechanical Keyboard', category: 'Electronics', price: 1500 },
   { seller: 'mariasells', title: 'Desk Lamp', category: 'Home & Living', price: 450 },
-  { seller: 'joseshop', title: 'Storage Box', category: 'Home & Living', price: 180 },
+  { seller: 'anacruz', title: 'Storage Box', category: 'Home & Living', price: 180 },
   { seller: 'mariasells', title: 'Facial Cleanser', category: 'Beauty & Care', price: 280 },
-  { seller: 'joseshop', title: 'Scented Body Lotion', category: 'Beauty & Care', price: 320 },
-  { seller: 'joseshop', title: 'Ground Coffee Beans', category: 'Food & Drinks', price: 380 },
+  { seller: 'anacruz', title: 'Scented Body Lotion', category: 'Beauty & Care', price: 320 },
+  { seller: 'anacruz', title: 'Ground Coffee Beans', category: 'Food & Drinks', price: 380 },
   { seller: 'mariasells', title: 'Wooden Toy Blocks', category: 'Baby & Kids', price: 550 },
-  { seller: 'mariasells', title: 'Badminton Racket', category: 'Sports & Outdoors', price: 750 },
+  { seller: 'anacruz', title: 'Badminton Racket', category: 'Sports & Outdoors', price: 750 },
   { seller: 'joseshop', title: 'Yoga Mat', category: 'Sports & Outdoors', price: 600 },
   { seller: 'mariasells', title: 'Watercolor Paint Set', category: 'Books & Hobbies', price: 420 },
   { seller: 'joseshop', title: 'Jigsaw Puzzle', category: 'Books & Hobbies', price: 350 },
