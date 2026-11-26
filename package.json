@@ -1,0 +1,17 @@
+{
+  "name": "web-design-finals",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "seed": "node --env-file=.env src/seed.js"
+  },
+  "dependencies": {
+    "mongoose": "^9.13.1"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
