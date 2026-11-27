@@ -1,0 +1,544 @@
+@font-face {
+  font-family: "SeoulHangang";
+  src: url("/fonts/seoul-hangang-c-m.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SeoulHangang CB";
+  src: url("/fonts/seoul-hangang-c-b.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SeoulHangang CBL";
+  src: url("/fonts/seoul-hangang-c-bl.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color: #171717;
+  background: #ffe9d5;
+  font-family: "SeoulHangang", "SeoulHangang CB", "SeoulHangang CBL";
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.buyer-page {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #ffe9d5;
+}
+
+.site-header {
+  display: flex;
+  align-items: stretch;
+  min-height: clamp(42px, 4.25vw, 82px);
+  padding: 0 1.9%;
+  background: #fffaf5;
+  border: 1px solid rgba(40, 30, 25, 0.28);
+}
+
+.brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.01em;
+  padding: 0 clamp(8px, 0.8vw, 16px);
+  color: #17124b;
+  font-family: "SeoulHangang CBL", "SeoulHangang CB", "SeoulHangang";
+  font-size: clamp(17px, 1.55vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  width: 0.76em;
+  height: 0.92em;
+  margin: 0 -0.08em;
+  filter: sepia(1) saturate(4) hue-rotate(2deg) brightness(0.82);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: stretch;
+}
+
+.primary-nav a {
+  display: grid;
+  min-width: clamp(48px, 6.25vw, 120px);
+  place-items: center;
+  padding: 0 12px;
+  border-right: 1px solid rgba(65, 53, 45, 0.28);
+  border-left: 1px solid rgba(65, 53, 45, 0.13);
+  font-family: "SeoulHangang CB", "SeoulHangang", "SeoulHangang CBL";
+  font-size: clamp(9px, 0.68vw, 13px);
+  text-decoration: none;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  background: #f7eee5;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.8vw, 16px);
+  margin-left: auto;
+  padding-left: 12px;
+}
+
+.header-actions button {
+  display: grid;
+  width: clamp(25px, 1.6vw, 32px);
+  height: clamp(30px, 2vw, 38px);
+  padding: 3px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header-actions img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  min-height: clamp(320px, 39.6vw, 760px);
+  padding: clamp(48px, 6vw, 116px) 20px 40px;
+  background: #ffe9d5;
+}
+
+.hero-content {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-copy {
+  max-width: 860px;
+}
+
+.hero-title {
+  margin: 0;
+  color: #17124b;
+  font-family: "SeoulHangang CBL", "SeoulHangang CB", "SeoulHangang";
+  font-size: clamp(30px, 3.8vw, 64px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-synthesis: style;
+}
+
+.hero-description {
+  max-width: 780px;
+  margin: clamp(10px, 1vw, 16px) auto 0;
+  color: #514d52;
+  font-family: "SeoulHangang", "SeoulHangang CB", "SeoulHangang CBL";
+  font-size: clamp(15px, 1.15vw, 20px);
+  line-height: 1.55;
+}
+
+.search-form {
+  width: min(35vw, 672px);
+  min-width: min(100%, 268px);
+  margin-top: clamp(24px, 2.4vw, 44px);
+}
+
+.marketplace-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: clamp(10px, 1vw, 16px);
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: #77777e;
+  font-family: "SeoulHangang", "SeoulHangang CB", "SeoulHangang CBL";
+  font-size: clamp(12px, 0.9vw, 15px);
+  cursor: pointer;
+}
+
+.marketplace-location svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: #747d91;
+}
+
+.marketplace-location strong {
+  color: #172349;
+  font-family: "SeoulHangang CB", "SeoulHangang", "SeoulHangang CBL";
+  font-weight: 700;
+}
+
+.marketplace-location:hover strong,
+.marketplace-location:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.marketplace-location:disabled {
+  cursor: wait;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  min-height: clamp(32px, 2vw, 40px);
+  padding-left: clamp(8px, 0.55vw, 12px);
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f3f2f2;
+  box-shadow: 0 2px 3px rgba(57, 48, 41, 0.2);
+}
+
+.search-field-icon {
+  display: grid;
+  width: clamp(13px, 0.9vw, 18px);
+  height: clamp(15px, 1.05vw, 21px);
+  place-items: center;
+}
+
+.search-field-icon img {
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #34313a;
+  font-size: clamp(11px, 0.72vw, 14px);
+}
+
+.search-field input::placeholder {
+  color: #8c8790;
+  opacity: 1;
+}
+
+.search-submit {
+  display: grid;
+  flex: 0 0 auto;
+  width: clamp(32px, 2vw, 40px);
+  height: clamp(32px, 2vw, 40px);
+  padding: 9px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ffce00;
+  cursor: pointer;
+}
+
+.search-submit img {
+  width: 100%;
+  height: 100%;
+}
+
+.search-hint {
+  display: block;
+  margin: 2px 0 0 clamp(7px, 0.5vw, 10px);
+  color: #79737b;
+  font-size: clamp(9px, 0.55vw, 11px);
+}
+
+.categories-section {
+  padding: clamp(28px, 3.2vw, 62px) 8% clamp(32px, 4.2vw, 80px);
+  border-top: 1px solid rgba(40, 30, 25, 0.23);
+  background: #fff9f3;
+}
+
+.eyebrow {
+  margin: 0 0 clamp(12px, 0.9vw, 18px);
+  color: #f05e61;
+  font-family: "SeoulHangang", "SeoulHangang CB", "SeoulHangang CBL";
+  font-size: clamp(9px, 0.63vw, 12px);
+  letter-spacing: 0.25em;
+}
+
+.categories-section h2 {
+  margin: 0;
+  font-family: "SeoulHangang CBL", "SeoulHangang CB", "SeoulHangang";
+  font-size: clamp(20px, 2.15vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, clamp(110px, 12.1vw, 232px));
+  gap: clamp(8px, 1vw, 19px);
+  width: calc(100% + 16%);
+  margin-left: -8%;
+  margin-top: clamp(32px, 5vw, 96px);
+}
+
+.category-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.25vw, 18px);
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.category-card:hover,
+.category-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(25, 36, 68, 0.1);
+}
+
+.category-featured {
+  grid-row: span 2;
+  background: #fff1aa;
+}
+
+.category-icon {
+  position: absolute;
+  top: clamp(14px, 1.8vw, 24px);
+  left: clamp(14px, 1.8vw, 24px);
+  display: grid;
+  width: clamp(56px, 6vw, 82px);
+  height: clamp(56px, 6vw, 82px);
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+  color: #172349;
+}
+
+.category-icon svg {
+  width: clamp(23px, 2.2vw, 30px);
+  height: clamp(23px, 2.2vw, 30px);
+}
+
+.category-content {
+  position: absolute;
+  top: 50%;
+  left: 28.5%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 0.9vw, 13px);
+  transform: translateY(-15%);
+}
+
+.category-name {
+  color: #101f46;
+  font-family: "SeoulHangang", "SeoulHangang CB", "SeoulHangang CBL";
+  font-size: clamp(16px, 1.55vw, 24px);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.category-count {
+  color: #596372;
+  font-family: "SeoulHangang", "SeoulHangang CB", "SeoulHangang CBL";
+  font-size: clamp(11px, 0.95vw, 13px);
+}
+
+.category-arrow {
+  position: absolute;
+  right: clamp(16px, 1.8vw, 24px);
+  bottom: clamp(16px, 1.8vw, 24px);
+  display: grid;
+  width: clamp(30px, 2.5vw, 34px);
+  height: clamp(30px, 2.5vw, 34px);
+  place-items: center;
+  border: 1px solid rgba(23, 35, 73, 0.3);
+  border-radius: 50%;
+  color: #172349;
+  font-family: "SeoulHangang", "SeoulHangang CB", "SeoulHangang CBL";
+  font-size: 19px;
+  line-height: 1;
+}
+
+.category-featured .category-content {
+  top: clamp(44px, 4vw, 58px);
+  transform: none;
+}
+
+.category-featured .category-arrow {
+  top: 5.5vw;
+  bottom: auto;
+}
+
+.category-electronics {
+  background: #dce6ff;
+}
+
+.category-home {
+  background: #ffe0db;
+}
+
+.category-beauty {
+  background: #e1f1dc;
+}
+
+.category-food {
+  background: #ffe6b7;
+}
+
+.category-baby {
+  background: #e9ddff;
+}
+
+.category-sports {
+  background: #d6efeb;
+}
+
+.category-books {
+  background: #f3dbe9;
+}
+
+.page-footer {
+  min-height: clamp(48px, 6.25vw, 120px);
+  background: #ffe9d5;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 0 8px;
+  }
+
+  .brand {
+    padding: 0 6px;
+    font-size: 17px;
+  }
+
+  .primary-nav a {
+    min-width: 42px;
+    padding: 0 6px;
+    font-size: 9px;
+  }
+
+  .header-actions {
+    gap: 3px;
+    padding-left: 5px;
+  }
+
+  .hero {
+    min-height: 320px;
+    padding-top: 56px;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 7vw, 34px);
+  }
+
+  .hero-description {
+    max-width: 440px;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .search-form {
+    width: min(100%, 380px);
+    margin-top: 24px;
+  }
+
+  .marketplace-location {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .categories-section {
+    padding-right: 7%;
+    padding-left: 7%;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(120px, 34vw));
+    gap: 10px;
+    margin-top: 30px;
+    width: calc(100% + 14%);
+    margin-left: -7%;
+  }
+
+  .category-icon {
+    top: 12px;
+    left: 12px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .category-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .category-content {
+    top: 65px;
+    left: 12px;
+    gap: 4px;
+    transform: none;
+  }
+
+  .category-featured {
+    grid-row: span 2;
+  }
+
+  .category-name {
+    max-width: calc(100% - 42px);
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .category-count {
+    font-size: 11px;
+  }
+
+  .category-arrow {
+    right: 12px;
+    bottom: 12px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .category-featured .category-content {
+    top: 65px;
+  }
+}

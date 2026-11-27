@@ -1,18 +1,18 @@
 {
-  "name": "web-design-finals",
+  "name": "bentaora-buyer-page",
   "version": "1.0.0",
   "private": true,
-  "main": "index.js",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
-    "start": "node --env-file=.env index.js",
-    "seed": "node --env-file=.env src/seed.js",
-    "seed:reset": "node --env-file=.env src/seed.js --reset"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "mongoose": "^9.13.1"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
-  "engines": {
-    "node": ">=20.19.0"
+  "devDependencies": {
+    "vite": "^6.0.5"
   }
 }
