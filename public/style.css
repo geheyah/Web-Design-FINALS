@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #111;
+  background: #fff;
+}
+
+h1, h2 {
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.top, main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.top {
+  border-bottom: 1px solid #111;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+}
+
+input, button {
+  font: inherit;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  padding: 10px 12px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: #eee;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #1a56db;
+  outline-offset: 2px;
+}
+
+main section {
+  margin-bottom: 24px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categories button[aria-pressed="true"] {
+  background: #111;
+  color: #fff;
+}
+
+.count {
+  margin-left: 6px;
+  opacity: 0.7;
+}
+
+.status {
+  margin: 0 0 12px;
+  color: #555;
+}
+
+.listings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid #111;
+  padding: 12px;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.card p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.card .price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #111;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
