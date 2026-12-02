@@ -3,3 +3,4 @@ node_modules
 DATABASE.md
 client/dist
 .claude
+.vercel
