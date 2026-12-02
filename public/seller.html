@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seller | Benta-ra!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1><a href="/"><strong>Benta-ra!</strong> : Local finds, made easy</a></h1>
+    <form class="search" id="search-form" role="search" action="/">
+      <label for="search" class="hidden">Search listings</label>
+      <input id="search" name="search" type="search" placeholder="Search listings" autocomplete="off" maxlength="100">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main>
+    <p><a href="/">Back to all listings</a></p>
+    <p class="status" id="status" aria-live="polite">Loading</p>
+    <section class="panel" id="profile" hidden></section>
+    <section>
+      <h2 id="listings-title" hidden>Items for sale</h2>
+      <div class="listings" id="listings"></div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="seller.js"></script>
+</body>
+</html>

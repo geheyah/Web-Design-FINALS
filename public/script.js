@@ -1,4 +1,6 @@
-const state = { search: '', category: '' };
+// The address keeps the filters so the back button brings them back
+const query = new URLSearchParams(location.search);
+const state = { search: (query.get('search') || '').trim(), category: query.get('category') || '' };
 let latestRequest = 0;
 
 const categoriesEl = document.getElementById('categories');
@@ -7,15 +9,6 @@ const statusEl = document.getElementById('status');
 const titleEl = document.getElementById('results-title');
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search');
-
-const peso = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 });
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 function categoryButton(name, label, count) {
   const button = el('button', '', label);
@@ -34,26 +27,12 @@ function categoryButton(name, label, count) {
 }
 
 async function loadCategories() {
-  const res = await fetch('/api/categories');
-  if (!res.ok) throw new Error('Could not load categories');
-  const categories = await res.json();
+  const categories = await getJson('/api/categories');
   const total = categories.reduce((sum, c) => sum + c.count, 0);
   categoriesEl.replaceChildren(
     categoryButton('', 'All', total),
     ...categories.map(c => categoryButton(c.name, c.name, c.count)),
   );
-}
-
-function listingCard(listing) {
-  const card = el('article', 'card');
-  card.append(
-    el('h3', '', listing.title),
-    el('p', 'price', peso.format(listing.price)),
-    el('p', '', listing.category),
-    el('p', '', `Seller ${listing.seller} in ${listing.city}`),
-    el('p', '', listing.allowsPickup ? 'Delivery or pick up' : 'Delivery only'),
-  );
-  return card;
 }
 
 // Only the newest request updates the page so fast typing never shows old results
@@ -63,13 +42,12 @@ async function loadListings() {
   if (state.search) params.set('search', state.search);
   if (state.category) params.set('category', state.category);
 
+  history.replaceState(null, '', params.size ? `/?${params}` : '/');
   titleEl.textContent = state.category || 'All listings';
   statusEl.textContent = 'Loading';
 
   try {
-    const res = await fetch(`/api/listings?${params}`);
-    if (!res.ok) throw new Error('Could not load listings');
-    const listings = await res.json();
+    const listings = await getJson(`/api/listings?${params}`);
     if (requestId !== latestRequest) return;
 
     listingsEl.replaceChildren(...listings.map(listingCard));
@@ -100,6 +78,7 @@ searchForm.addEventListener('submit', event => {
   loadListings();
 });
 
+searchInput.value = state.search;
 loadCategories().catch(err => {
   categoriesEl.replaceChildren(el('p', 'status', err.message));
 });
