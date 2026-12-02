@@ -172,7 +172,7 @@ orderSchema.pre(bulkWrites, function blockStatusEdits() {
   const parts = [update, update.$set, update.$unset, update.$setOnInsert, update.$push, update.$rename];
   const fields = parts.filter(Boolean).flatMap(Object.keys);
   if (fields.some(f => f === 'status' || f.startsWith('statusHistory'))) {
-    throw new Error('Change order status with updateOrderStatus in src/orders.js');
+    throw new Error('Change order status with updateOrderStatus in server/orders.js');
   }
 });
 

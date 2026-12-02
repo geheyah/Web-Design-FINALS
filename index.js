@@ -2,10 +2,13 @@ const http = require('http');
 const fs = require('fs/promises');
 const path = require('path');
 const mongoose = require('mongoose');
-const { handleApi } = require('./src/routes');
+const { handleApi } = require('./server/routes');
 
-const PORT = Number(process.env.PORT) || 3000;
-const PUBLIC_DIR = path.join(__dirname, 'public');
+// A port given as port equals a number after the file name wins over the PORT setting
+const portArg = process.argv.find(arg => arg.startsWith('--port='));
+const PORT = Number(portArg?.slice(7)) || Number(process.env.PORT) || 3000;
+// The React app is built into this folder by npm run build
+const PUBLIC_DIR = path.join(__dirname, 'client', 'dist');
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -14,9 +17,10 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ttf': 'font/ttf',
+  '.ico': 'image/x-icon',
 };
 
-// Files outside the public folder are never sent
+// Files outside the build folder are never sent
 async function serveFile(pathname, res) {
   const file = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : decodeURIComponent(pathname));
   if (!file.startsWith(PUBLIC_DIR + path.sep)) {
@@ -28,7 +32,17 @@ async function serveFile(pathname, res) {
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
+    // Page addresses like items and sellers get the React app which then picks the page itself
+    if (path.extname(file)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
+      return;
+    }
+    try {
+      const page = await fs.readFile(path.join(PUBLIC_DIR, 'index.html'));
+      res.writeHead(200, { 'Content-Type': TYPES['.html'] }).end(page);
+    } catch {
+      res.writeHead(503, { 'Content-Type': 'text/plain' }).end('The React app is not built yet so run npm run build first');
+    }
   }
 }
 
@@ -47,11 +61,12 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+// The server answers right away and database requests wait until the connection is ready
+server.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    server.listen(PORT, () => console.log(`Open http://localhost:${PORT}`));
-  })
+  .then(() => console.log('Connected to MongoDB'))
   .catch(err => {
     console.error(err.message);
-    process.exitCode = 1;
+    process.exit(1);
   });

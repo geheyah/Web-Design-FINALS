@@ -21,7 +21,7 @@ function buildShippingFees(cityIds) {
 }
 
 function lookup(map, key, kind) {
-  if (!map[key]) throw new Error(`Unknown ${kind} ${key} in src/data.js`);
+  if (!map[key]) throw new Error(`Unknown ${kind} ${key} in server/data.js`);
   return map[key];
 }
 
