@@ -1,4 +1,5 @@
 const { Seller, Listing, Order, ShippingFee, CATEGORIES } = require('./models');
+const { handleStaticApi } = require('./static-routes');
 
 const ID_PATTERN = /^[a-f0-9]{24}$/i;
 const withSeller = { path: 'sellerId', populate: { path: 'cityId', select: 'name' } };
@@ -111,6 +112,11 @@ async function getSeller(id, res) {
 }
 
 async function handleApi(req, url, res) {
+  if (!process.env.MONGODB_URI) {
+    handleStaticApi(req, url, res);
+    return;
+  }
+
   const [, , resource, id, extra] = url.pathname.split('/');
 
   if (req.method !== 'GET') {

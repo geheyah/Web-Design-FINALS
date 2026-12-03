@@ -64,9 +64,13 @@ const server = http.createServer(async (req, res) => {
 // The server answers right away and database requests wait until the connection is ready
 server.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
 
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('Connected to MongoDB'))
-  .catch(err => {
-    console.error(err.message);
-    process.exit(1);
-  });
+if (process.env.MONGODB_URI) {
+  mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log('Connected to MongoDB'))
+    .catch(err => {
+      console.error(err.message);
+      process.exit(1);
+    });
+} else {
+  console.log('MONGODB_URI is not set; using sample data from server/data.js');
+}

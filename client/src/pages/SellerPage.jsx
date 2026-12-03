@@ -18,7 +18,9 @@ export default function SellerPage() {
             <h2>{seller.name}</h2>
             <p>Username {seller.username}</p>
             <p>Located in {seller.city}</p>
-            <p>Member since {new Date(seller.memberSince).toLocaleDateString('en-PH', { month: 'long', year: 'numeric' })}</p>
+            {seller.memberSince && (
+              <p>Member since {new Date(seller.memberSince).toLocaleDateString('en-PH', { month: 'long', year: 'numeric' })}</p>
+            )}
             <p>{seller.delivered} completed order{seller.delivered === 1 ? '' : 's'}</p>
           </section>
           <section>
