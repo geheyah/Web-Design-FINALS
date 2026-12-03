@@ -3,3 +3,6 @@ dist/
 .env
 .env.*
 *.log
+
+# Auxly - AI Task Management (internal data)
+.auxly/
