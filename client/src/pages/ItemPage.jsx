@@ -105,7 +105,7 @@ function CartAction({ item }) {
     <div className="cart-action">
       <p className="note">Read the description and shipping fees above before adding this item</p>
       <button type="button" className="add-to-cart" onClick={() => cart.add(item._id)}>
-        <Icon name="cart" />
+        <img src="/assets/cart-svgrepo-com.svg" alt="" />
         Add to cart
       </button>
     </div>

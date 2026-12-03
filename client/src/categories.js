@@ -1,16 +1,14 @@
-// Each category has its icon file and a made up count for the home page tiles
+// Category names and icon files match the API's category values.
 export const CATEGORIES = [
-  { name: 'Fashion', icon: 'fashion', estimate: '250+' },
-  { name: 'Home & Living', icon: 'home', estimate: '200+' },
-  { name: 'Food & Drinks', icon: 'food', estimate: '100+' },
-  { name: 'Sports & Outdoors', icon: 'sports', estimate: '120+' },
-  { name: 'Electronics', icon: 'electronics', estimate: '150+' },
-  { name: 'Beauty & Care', icon: 'beauty', estimate: '100+' },
-  { name: 'Baby & Kids', icon: 'baby', estimate: '80+' },
-  { name: 'Books & Hobbies', icon: 'books', estimate: '90+' },
+  { name: 'Fashion', icon: 'fashion' },
+  { name: 'Home & Living', icon: 'home' },
+  { name: 'Food & Drinks', icon: 'food' },
+  { name: 'Sports & Outdoors', icon: 'sports' },
+  { name: 'Electronics', icon: 'electronics' },
+  { name: 'Beauty & Care', icon: 'beauty' },
+  { name: 'Baby & Kids', icon: 'baby' },
+  { name: 'Books & Hobbies', icon: 'books' },
 ];
-
-export const ALL_ESTIMATE = '1,000+';
 
 export const iconFor = name => CATEGORIES.find(c => c.name === name)?.icon || 'all';
 

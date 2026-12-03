@@ -46,7 +46,7 @@ export default function CartPage() {
   if (!cart.ids.length) {
     return (
       <section className="cart-empty">
-        <Icon name="cart" className="cart-empty-icon" />
+        <img src="/assets/cart-svgrepo-com.svg" alt="" className="cart-empty-icon" />
         <h2>Your cart is empty</h2>
         <p className="status">Open an item and read its details to add it here</p>
         <Link to="/browse" className="add-to-cart">Browse listings</Link>

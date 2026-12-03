@@ -1,51 +1,33 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import Icon from './Icon.jsx';
+import { Link, useLocation } from 'react-router-dom';
 import CartButton from './CartButton.jsx';
 import Logo from './Logo.jsx';
 
-// The small header on every page except home with the logo a home button the search bar and the cart
 export default function Header() {
-  const [params] = useSearchParams();
   const { pathname } = useLocation();
-  const navigate = useNavigate();
-  const onBrowse = pathname === '/browse';
-  const urlSearch = onBrowse ? params.get('search') || '' : '';
-  const [text, setText] = useState(urlSearch);
-
-  // Keep the box in step when the address changes such as with the back button
-  useEffect(() => {
-    setText(urlSearch);
-  }, [urlSearch]);
-
-  function goToResults(value) {
-    const next = new URLSearchParams(onBrowse ? params : undefined);
-    if (value.trim()) next.set('search', value.trim());
-    else next.delete('search');
-    const query = next.toString();
-    navigate(query ? `/browse?${query}` : '/browse', { replace: onBrowse });
-  }
-
-  // On the results page typing filters after a short pause so every key press does not hit the server
-  useEffect(() => {
-    if (!onBrowse || text.trim() === urlSearch.trim()) return undefined;
-    const timer = setTimeout(() => goToResults(text), 300);
-    return () => clearTimeout(timer);
-  });
+  const active = pathname.startsWith('/items/') || pathname.startsWith('/sellers/')
+    ? '/browse'
+    : pathname;
 
   return (
-    <header className="top">
+    <header className="site-header">
       <Logo />
-      <div className="top-actions">
-        <Link to="/" className="icon-button" aria-label="Home">
-          <Icon name="house" />
-        </Link>
-        <SearchBar
-          value={text}
-          onChange={setText}
-          onSubmit={() => goToResults(text)}
-        />
+      <nav className="primary-nav" aria-label="Main navigation">
+        {[
+          ['/', 'Home'],
+          ['/browse', 'Browse'],
+          ['/categories', 'Categories'],
+          ['/sell', 'Sell Items'],
+        ].map(([to, label]) => (
+          <Link key={to} to={to} className={active === to ? 'active' : ''} aria-current={active === to ? 'page' : undefined}>
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <div className="header-actions">
         <CartButton />
+        <Link to="/profile" className={`profile-link ${active === '/profile' ? 'active' : ''}`} aria-label="Your profile">
+          <img src="/assets/profile-circle.svg" alt="" />
+        </Link>
       </div>
     </header>
   );
@@ -72,7 +54,7 @@ export function SearchBar({ value, onChange, onSubmit, id = 'search' }) {
         onChange={event => onChange(event.target.value)}
       />
       <button type="submit" aria-label="Search">
-        <Icon name="search" />
+        <img src="/assets/search-svgrepo-com.svg" alt="" />
       </button>
     </form>
   );

@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import ListingCard from '../components/ListingCard.jsx';
+import { SearchBar } from '../components/Header.jsx';
 import { CATEGORIES } from '../categories.js';
 import { useFetch, useTitle } from '../api.js';
 
@@ -9,8 +11,26 @@ export default function BrowsePage() {
   const [params, setParams] = useSearchParams();
   const search = params.get('search') || '';
   const category = params.get('category') || '';
+  const [text, setText] = useState(search);
   const listings = useFetch(`/api/listings?${params}`);
   useTitle(category || (search ? `Search ${search}` : 'All listings'));
+
+  useEffect(() => {
+    setText(search);
+  }, [search]);
+
+  function updateSearch(value) {
+    const next = new URLSearchParams(params);
+    if (value.trim()) next.set('search', value.trim());
+    else next.delete('search');
+    setParams(next, { replace: true });
+  }
+
+  useEffect(() => {
+    if (text.trim() === search.trim()) return undefined;
+    const timer = setTimeout(() => updateSearch(text), 300);
+    return () => clearTimeout(timer);
+  }, [text, search]);
 
   function pickCategory(name) {
     const next = new URLSearchParams(params);
@@ -22,7 +42,18 @@ export default function BrowsePage() {
   const options = [{ name: '', icon: 'all' }, ...CATEGORIES];
 
   return (
-    <>
+    <div className="browse-page">
+      <div className="page-heading">
+        <p className="eyebrow">MARKETPLACE</p>
+        <h1>Browse items</h1>
+      </div>
+      <div className="browse-search">
+        <SearchBar
+          value={text}
+          onChange={setText}
+          onSubmit={() => updateSearch(text)}
+        />
+      </div>
       <div className="chips" role="group" aria-label="Filter by category">
         {options.map(option => (
           <button
@@ -46,7 +77,7 @@ export default function BrowsePage() {
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
